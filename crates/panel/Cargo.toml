@@ -1,0 +1,15 @@
+[package]
+name = "rustcam-panel"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+rustcam-proto.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+# glow draws, accesskit serves screen readers. Everything else stays off; the letters come from Windows.
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "accesskit"] }
+# Same version and features eframe already builds; only its position type is used here.
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+rfd = { version = "0.16", default-features = false }
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Networking_WinHttp", "Win32_Security", "Win32_Security_Cryptography", "Win32_Storage_FileSystem", "Win32_System_Memory", "Win32_System_Shutdown", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }

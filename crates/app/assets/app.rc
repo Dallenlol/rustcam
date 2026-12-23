@@ -1,0 +1,25 @@
+#pragma code_page(65001)
+// Explorer shows the icon with the lowest id. tray.rs loads both by id.
+1 ICON "app.ico"
+2 ICON "idle.ico"
+3 ICON "live.ico"
+// 24 is RT_MANIFEST, 1 is CREATEPROCESS_MANIFEST_RESOURCE_ID.
+1 24 "app.manifest"
+// Task Manager and the taskbar settings show FileDescription as the app's name.
+1 VERSIONINFO
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "RustCam"
+            VALUE "ProductName", "RustCam"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
