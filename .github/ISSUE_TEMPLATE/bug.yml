@@ -1,0 +1,20 @@
+name: Something does not work
+description: A problem with RustCam
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: "What happens, and what did you expect?" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Camera, placeholder: "DJI Osmo Pocket 3, Logitech C920, ..." }
+    validations: { required: true }
+  - type: input
+    attributes: { label: RustCam version, description: "Settings page of the window" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Windows version, description: "Press Win+R and type winver" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: App that shows the problem, placeholder: "Zoom, Teams, Discord, OBS, or RustCam itself" }
+  - type: textarea
+    attributes: { label: Log, description: "The end of %USERPROFILE%\\.rustcam\\rustcam.log. Read it first and take out what is private.", render: text }

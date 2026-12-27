@@ -1,0 +1,19 @@
+name: Report a camera
+description: Tell us how your webcam works with RustCam
+title: "Camera: "
+labels: [camera]
+body:
+  - type: input
+    attributes: { label: "Camera model" }
+    validations: { required: true }
+  - type: checkboxes
+    attributes:
+      label: What works?
+      options:
+        - label: Picture
+        - label: LUTs and colour
+        - label: Recording
+        - label: Zoom
+        - label: Pan and tilt, in the right direction
+  - type: textarea
+    attributes: { label: "Anything odd?" }

@@ -23,8 +23,9 @@ directory:
   crates/panel/: the window: preview, controls, settings, update from GitHub releases
   crates/studio/: the recorder that fills the big window
   crates/app/: executable: tray, engine, virtual camera registration, installer
-  docs/: pictures for README.md
+  docs/: pictures for README.md, the social preview and the release notes
   .github/workflows/: release.yml, builds and tests a version tag and publishes rustcam.exe
+  .github/ISSUE_TEMPLATE/: forms for a problem and for a camera report
   tools/: meter.py, processor time and private memory of any running program
 
 config:
@@ -36,6 +37,8 @@ config:
 
 documents:
   README.md: what the app does, install, use, build, limits
+  CONTRIBUTING.md: how to report a camera and how to send code
+  SECURITY.md: how to report a security problem, and the three places where one matters
   LICENSE: MIT
   THIRD-PARTY.md: credits and licences of the samples, crates and fonts that RustCam builds on
 

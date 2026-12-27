@@ -1,22 +1,22 @@
 # RustCam: a lightweight virtual camera for Windows 11 with LUTs, colour and gimbal control
 
-RustCam is a free Windows 11 tray app that puts LUTs, colour, zoom and gimbal control on your webcam and sends the result to Zoom, Google Meet, Discord and OBS as a virtual camera.
+RustCam is free, open source webcam software for Windows 11. It puts LUTs, colour, zoom and gimbal control on your webcam and sends the result to Zoom, Microsoft Teams, Google Meet, Discord and OBS as a virtual camera. It sits in the tray and uses about 7 MB while nothing films.
 
-It works with any webcam that Windows lists. With a **DJI Osmo Pocket 3** on USB you can also pan, tilt, roll and zoom from your PC. It records 16:9 and 9:16 video with your microphone too.
+It works with any webcam that Windows lists. With a **DJI Osmo Pocket 3** as the webcam you can also pan, tilt, roll and zoom it from your PC. RustCam records 16:9 and 9:16 video with your microphone too.
 
 <p align="center">
   <a href="https://github.com/Dallenlol/rustcam/releases/latest/download/rustcam.exe"><img src="https://img.shields.io/badge/Download_for_Windows_11-rustcam.exe-2563eb?style=for-the-badge" alt="Download RustCam for Windows 11 (rustcam.exe)" height="40"></a>
 </p>
 
 <p align="center">
-  <img src="docs/window-dark.png" alt="Two pages of the RustCam window on Windows 11: gimbal joystick and zoom for a DJI Osmo Pocket 3, and LUT and colour sliders">
+  <img src="docs/osmo-pocket-3-webcam-gimbal-lut-windows.png" alt="Two pages of the RustCam window on Windows 11: gimbal joystick and zoom for a DJI Osmo Pocket 3, and LUT and colour sliders">
 </p>
 
 ## Start in 3 steps
 
 1. **[Download rustcam.exe](https://github.com/Dallenlol/rustcam/releases/latest/download/rustcam.exe)** and run it. RustCam is not signed, so Windows will probably warn you. Click **More info**, then **Run anyway**. Choose **Yes** to install and allow the one administrator prompt.
 2. **Plug in your camera.** On an Osmo Pocket 3, choose **Webcam** on its screen.
-3. **Choose RustCam as the camera** in Zoom, Meet, Discord or OBS. Click the lens icon near the clock to change the picture.
+3. **Choose RustCam as the camera** in Zoom, Teams, Meet, Discord or OBS. Click the lens icon near the clock to change the picture.
 
 [Features](#features) · [FAQ](#faq) · [Numbers](#numbers) · [Limits](#limits) · [Privacy](#privacy) · [Build from source](#build-from-source)
 
@@ -34,7 +34,7 @@ You keep your own webcam. RustCam takes its picture, changes it on the graphics 
 - **Updates from GitHub:** one button on the **Settings** page.
 
 <p align="center">
-  <img src="docs/recording.png" alt="Recording webcam video in RustCam, with the choice between 16:9 and 9:16 and the microphone level">
+  <img src="docs/webcam-recorder-16-9-and-9-16.png" alt="Recording webcam video in RustCam, with the choice between 16:9 and 9:16 and the microphone level">
 </p>
 
 ### Supported cameras
@@ -76,13 +76,13 @@ RustCam is not DJI Mimo and does not replace it. It covers the webcam part on Wi
 
 If you run OBS only to put a LUT, colour or zoom on your webcam, RustCam can do that part without OBS. If you need scenes, overlays, screen capture or streaming, keep OBS. RustCam also shows up in OBS as a camera.
 
-### How do I use a LUT on my webcam in Zoom, Google Meet or Discord?
+### How do I use a LUT on my webcam in Zoom, Teams, Google Meet or Discord?
 
 Add the LUT in RustCam, then choose **RustCam** as the camera in the app's video settings. The app gets a picture that already has the LUT on it.
 
-### Can I use RustCam in place of Logitech's software?
+### Is RustCam an alternative to Logitech Capture or Logi Tune?
 
-For LUTs, colour and recording, yes. Zoom, pan and tilt work if your Logitech camera offers them through the standard Windows camera controls. RustCam does not update firmware, blur your background or set up mice and keyboards. It also does not change the camera's own focus and exposure.
+For LUTs, colour and recording, yes, and with webcams of any brand. Zoom, pan and tilt work if your Logitech camera offers them through the standard Windows camera controls. RustCam does not update firmware, blur your background or set up mice and keyboards. It also does not change the camera's own focus and exposure.
 
 ### Can RustCam zoom any webcam?
 
@@ -137,6 +137,7 @@ python tools/meter.py --seconds 10 rustcam.exe
 - **One program at a time can hold the camera.** While RustCam uses your webcam, choose **RustCam** in the other app, not the webcam.
 - **RustCam must be running.** When you quit it, its camera disappears from other apps. Keep it in the tray, or turn on **Start with Windows** in the tray menu.
 - **The virtual camera is always 1920x1080 at 30 fps.** In 4K mode RustCam films in 4K and sends 1080p.
+- **Microsoft Teams is not tested yet.** It uses the same Windows camera list as the other apps. [Tell us how it goes](https://github.com/Dallenlol/rustcam/issues/new?template=bug.yml).
 - **No sound in the virtual camera.** Choose your microphone in each app as before. RustCam uses a microphone only in the recording window.
 - **LUTs must be `.cube` files**, 1D or 3D. A 3D LUT can have at most 65 points per side.
 - **No background blur, face tracking or saved camera positions.**
@@ -175,17 +176,12 @@ Run `target\release\rustcam.exe` to install your own build.
 
 ## Contributing
 
-Bug reports and pull requests are welcome. [Open an issue](https://github.com/Dallenlol/rustcam/issues) and include:
+Bug reports and pull requests are welcome. [Report a problem](https://github.com/Dallenlol/rustcam/issues/new?template=bug.yml), or [tell us how your camera works](https://github.com/Dallenlol/rustcam/issues/new?template=camera.yml). Reports about cameras other than the Pocket 3 help most.
 
-- your camera model
-- your Windows version (press Win+R and type `winver`)
-- the app that shows the problem
-- `%USERPROFILE%\.rustcam\rustcam.log`, after you have read through it
-
-Reports about cameras other than the Pocket 3 help most: say whether pan, tilt or zoom appears and moves the right way. Run `cargo test` before you send a pull request.
+[CONTRIBUTING.md](CONTRIBUTING.md) says how to build, test and measure. For a security problem, see [SECURITY.md](SECURITY.md).
 
 ## Licence
 
 [MIT](LICENSE). Credits for the work RustCam builds on are in [THIRD-PARTY.md](THIRD-PARTY.md).
 
-RustCam is an independent project. It is not affiliated with or endorsed by DJI, Logitech, OBS, Zoom, Google, Discord or the Rust Foundation. Those names belong to their owners. Other GitHub projects are also called RustCam. This one is `Dallenlol/rustcam`.
+RustCam is an independent project. It is not affiliated with or endorsed by DJI, Logitech, OBS, Zoom, Microsoft, Google, Discord or the Rust Foundation. Those names belong to their owners. Other GitHub projects are also called RustCam. This one is `Dallenlol/rustcam`.
